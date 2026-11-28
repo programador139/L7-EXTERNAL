@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L7 CHEATS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ background:#080808;color:white;
+ font-family:Arial;margin:0;
+ min-height:100vh;display:flex;
+ align-items:center;justify-content:center;
+}
+#panel{
+ width:290px;background:#111;
+ border:1px solid #f00;
+ border-radius:13px;overflow:hidden;
+ box-shadow:0 0 25px #f003;
+ position:relative;
+}
+.header{
+ background:#d90000;padding:15px;
+ display:flex;justify-content:space-between;
+ font-weight:bold;cursor:move;
+}
+.close{cursor:pointer}
+.tabs{display:flex;background:#1b1b1b}
+.tabs button{
+ flex:1;border:0;padding:13px 5px;
+ color:white;background:#222;
+}
+.tabs button.active{background:#c90000}
+.content{padding:17px}
+h3{color:#ff3030;font-size:15px}
+.item{
+ background:#1d1d1d;padding:13px;
+ margin:10px 0;border-radius:8px;
+}
+label{font-size:13px}
+input{width:100%;accent-color:red;margin-top:12px}
+select{
+ width:100%;padding:11px;
+ background:#222;color:white;
+ border:1px solid #a22;border-radius:7px;
+ margin-top:8px;
+}
+.action{
+ width:100%;padding:13px;
+ border:0;border-radius:7px;
+ color:white;background:#d90000;
+ font-weight:bold;margin-top:12px;
+}
+.small{color:#888;font-size:11px;text-align:center}
+</style>
+</head>
+<body>
+
+<div id="panel">
+ <div class="header" id="drag">
+  <span>🔥 L7 CHEATS</span>
+  <span class="close" onclick="minimize()">—</span>
+ </div>
+
+ <div class="tabs">
+  <button class="active" onclick="tab('aim',this)">RAGE</button>
+  <button onclick="tab('config',this)">CONFIG</button>
+  <button onclick="tab('info',this)">INFO</button>
+ </div>
+
+ <div class="content" id="aim">
+  <h3>🎯 ASSISTÊNCIA VISUAL</h3>
+  <div class="item">
+   <label>Precisão visual</label>
+   <input type="range" min="0" max="100" value="50">
+  </div>
+  <div class="item">
+   <label>Treinamento de mira</label>
+   <input type="checkbox"> Ativar simulador
+  </div>
+  <p class="small">Recursos demonstrativos, sem alterar o jogo.</p>
+ </div>
+
+ <div class="content" id="config" hidden>
+  <h3>⚙️ SENSIBILIDADE</h3>
+  <select id="perfil">
+   <option>Deusa</option>
+   <option>Bak</option>
+   <option>Nobru</option>
+   <option>Freitas</option>
+   <option>Personalizada</option>
+  </select>
+  <div id="valores"></div>
+  <button class="action" onclick="aplicar()">APLICAR PERFIL</button>
+ </div>
+
+ <div class="content" id="info" hidden>
+  <h3>INFORMAÇÕES</h3>
+  <p>L7 CHEATS V2</p>
+  <p>Versão 2.0 Premium</p>
+  <p class="small">Painel demonstrativo.</p>
+ </div>
+</div>
+
+<script>
+const perfis={
+ Deusa:[190,180,170,160,90,100],
+ Bak:[185,175,165,155,85,95],
+ Nobru:[195,185,175,165,95,100],
+ Freitas:[180,170,160,150,80,90],
+ Personalizada:[100,100,100,100,100,100]
+};
+const nomes=["Geral","Ponto vermelho","Mira 2x","Mira 4x","AWM","Olhadinha"];
+
+function tab(id,btn){
+ document.querySelectorAll('.content').forEach(x=>x.hidden=true);
+ document.getElementById(id).hidden=false;
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+}
+function aplicar(){
+ const p=perfis[perfil.value];
+ valores.innerHTML=nomes.map((n,i)=>`
+ <div class="item">
+ <label>${n}: ${p[i]}</label>
+ <input type="range" min="0" max="200" value="${p[i]}"
+ oninput="this.previousElementSibling.innerText='${n}: '+this.value">
+ </div>`).join('');
+}
+perfil.onchange=aplicar;
+aplicar();
+
+function minimize(){
+ const content=document.querySelectorAll('.tabs,.content');
+ content.forEach(x=>x.hidden=!x.hidden);
+}
+</script>
+</body>
+</html>
